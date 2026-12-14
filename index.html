@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14141f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Viaje JP">
+<title>Viaje JP</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+:root{--bg:#14141f;--card:#1e1e2e;--card2:#26263a;--line:#33334d;--tx:#ececf4;--mut:#9a9ab4;--acc:#ff5d73;--gold:#f0c040;--ok:#4ade80;--warn:#fbbf24;--blue:#60a5fa;
+--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+body{min-height:100vh}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+.jp{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",sans-serif}
+#top{position:sticky;top:0;z-index:5;background:rgba(20,20,31,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:calc(var(--sat) + 10px) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:52px}
+#top h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#back{background:none;border:0;font-size:22px;padding:0 6px 0 0;display:none;cursor:pointer}
+main{padding:14px 14px calc(var(--sab) + 90px);max-width:720px;margin:0 auto}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:rgba(24,24,36,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(var(--sab) + 6px)}
+nav#tabs a{flex:1;text-align:center;text-decoration:none;color:var(--mut);font-size:11px;padding:4px 0;border-radius:10px}
+nav#tabs a span{display:block;font-size:21px;line-height:1.25}
+nav#tabs a.on{color:var(--tx);background:var(--card2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.card h3{font-size:14px;margin:12px 0 4px;color:var(--gold)}
+.mut{color:var(--mut)}.sm{font-size:13px}.xs{font-size:12px}
+.row{display:flex;gap:10px;align-items:center}
+.grow{flex:1;min-width:0}
+.list a.item,.list .item{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--tx)}
+.list .item:last-child{border-bottom:0}
+.ico{font-size:24px;width:34px;text-align:center;flex:none}
+.chev{color:var(--mut)}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--card2);border:1px solid var(--line);margin:2px 4px 2px 0;color:var(--mut)}
+.pill.ok{color:var(--ok);border-color:rgba(74,222,128,.4)}.pill.warn{color:var(--warn);border-color:rgba(251,191,36,.4)}.pill.bad{color:var(--acc);border-color:rgba(255,93,115,.4)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--tx);cursor:pointer;font-size:14px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hero{background:linear-gradient(135deg,#3b1d3f,#1e1e2e 60%);border-radius:18px;padding:18px;margin-bottom:12px;border:1px solid var(--line)}
+.hero .big{font-size:40px;font-weight:800;line-height:1.1}
+.blk{border-left:3px solid var(--line);padding:2px 0 2px 10px;margin:10px 0}
+.blk .lab{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);font-weight:700}
+.blk.Mañana .lab,.blk.Madrugada .lab{color:#fbbf24}.blk.Tarde .lab,.blk.Mediodía .lab{color:#fb923c}.blk.Noche .lab{color:#a78bfa}
+.chips{margin-top:8px}
+.daylist .d{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--tx);align-items:center}
+.daylist .num{flex:none;width:46px;text-align:center;background:var(--card2);border-radius:10px;padding:4px 0;font-size:11px;color:var(--mut)}
+.daylist .num b{display:block;font-size:17px;color:var(--tx)}
+.daylist .d.today .num{background:var(--acc)}.daylist .d.today .num b,.daylist .d.today .num{color:#fff}
+.zone-h{margin:18px 4px 4px;font-weight:700;color:var(--gold);font-size:14px}
+.taxi{background:#fff;color:#111;border-radius:18px;padding:20px 16px;text-align:center}
+.taxi .nm{font-size:26px;font-weight:800;line-height:1.3}
+.taxi .ad{font-size:24px;line-height:1.45;margin:14px 0;font-weight:600}
+.taxi .ph{font-size:20px;margin-top:10px;color:#333}
+.taxi .req{font-size:18px;background:#ffe4e8;border-radius:12px;padding:10px;margin-top:10px}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:90px}
+.ph-item{padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.ph-item .j{font-size:18px}
+.ph-item:last-child{border-bottom:0}
+#ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px}
+#ov .box{background:#fff;color:#111;border-radius:20px;padding:24px 18px;max-width:560px;width:100%;text-align:center;max-height:90vh;overflow:auto}
+#ov .j{font-size:34px;font-weight:700;line-height:1.35;word-break:break-word}
+#ov .r{font-size:17px;color:#555;margin-top:8px}
+#ov .e{font-size:15px;color:#777;margin-top:4px}
+#ov .btn{background:#f1f1f5;color:#111;border-color:#ddd}
+#pdfv{position:fixed;inset:0;z-index:30;background:#2a2a35;display:none;flex-direction:column}
+#pdfv .bar{display:flex;gap:8px;align-items:center;padding:calc(var(--sat) + 8px) 10px 8px;background:#1a1a24;border-bottom:1px solid var(--line)}
+#pdfv .bar .t{flex:1;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pdfv .pages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:8px 0 calc(var(--sab) + 8px)}
+#pdfv canvas,#pdfv img{display:block;margin:0 auto 8px;max-width:100%;background:#fff}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line)}
+.chk input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--acc)}
+.chk.done .t{text-decoration:line-through;color:var(--mut)}
+.lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--sat) + 30px) 22px calc(var(--sab) + 30px);max-width:460px;margin:0 auto}
+.lock .logo{font-size:64px;text-align:center}
+.lock h1{text-align:center;margin:6px 0 4px}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:8px}
+details summary{cursor:pointer;color:var(--gold);font-weight:600;padding:4px 0}
+.conv label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 90px);transform:translateX(-50%);background:#000;color:#fff;padding:8px 14px;border-radius:99px;font-size:13px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:.92}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<div id="pdfv"><div class="bar"><button class="btn" id="pdfClose">✕</button><div class="t" id="pdfTitle"></div><button class="btn" id="pdfShare">⤴︎</button></div><div class="pages" id="pdfPages"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+var BUILD='96c2d075';
+var D=null, KEY=null;
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function ub64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove('on')},1600)}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ---------- cifrado ---------- */
+var ENC=null;
+async function loadEnc(){ if(ENC) return ENC; var r=await fetch('data.enc',{cache:'no-cache'}).catch(function(){return null}); if(!r||!r.ok) r=await caches.match('data.enc'); ENC=await r.json(); return ENC; }
+async function derive(pw,e){ var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.salt),iterations:e.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']); }
+async function decJSON(key,e){ var pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.iv)},key,b64(e.ct)); return JSON.parse(new TextDecoder().decode(pt)); }
+async function decBytes(buf){ var u=new Uint8Array(buf); return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},KEY,u.slice(12)); }
+async function tryStored(){ var k=ls('jpk'); if(!k) return false; try{ var e=await loadEnc(); var key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',true,['decrypt']); D=await decJSON(key,e); KEY=key; return true; }catch(err){ return false; } }
+
+function lockScreen(msg){
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent), standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  $('#tabs')&&$('#tabs').remove(); $('#top')&&$('#top').remove();
+  $('#app').innerHTML='<div class="lock"><div class="logo">🇯🇵</div><h1>Viaje JP 2027</h1><p class="mut" style="text-align:center;margin:0 0 22px">Japón + Singapur · 2 jul – 18 ago</p>'+
+   '<input id="pw" type="password" placeholder="Contraseña del grupo" autocomplete="current-password" autocapitalize="none">'+
+   '<label class="row sm mut" style="margin-top:10px"><input type="checkbox" id="rem" checked style="width:auto"> Recordarla en este móvil</label>'+
+   '<button class="btn pri" id="go" style="margin-top:14px;width:100%;padding:13px">Entrar</button><div class="err" id="err">'+esc(msg||'')+'</div>'+
+   (standalone?'':'<div class="card sm" style="margin-top:18px"><b>📲 Instalar como app</b><br>'+(ios?'En Safari: botón <b>Compartir</b> → <b>Añadir a pantalla de inicio</b>.':'En Chrome: menú <b>⋮</b> → <b>Instalar app</b> (o «Añadir a pantalla de inicio»).')+' Después de entrar una vez con internet, funciona sin conexión.<div id="instBtn"></div></div>')+'</div>';
+  var go=async function(){ var pw=$('#pw').value.trim(); if(!pw) return; $('#go').disabled=true; $('#go').textContent='Abriendo…'; $('#err').textContent='';
+    try{ var e=await loadEnc(); var key=await derive(pw,e); D=await decJSON(key,e); KEY=key;
+      if($('#rem').checked){ ls('jpk',ub64(await crypto.subtle.exportKey('raw',key))); } start(); }
+    catch(err){ $('#err').textContent=(ENC?'Contraseña incorrecta.':'Hace falta internet la primera vez.'); $('#go').disabled=false; $('#go').textContent='Entrar'; } };
+  $('#go').onclick=go; $('#pw').onkeydown=function(e){ if(e.key==='Enter') go(); };
+  showInstall();
+}
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferredPrompt=e; showInstall(); });
+function showInstall(){ var c=$('#instBtn'); if(!c||!deferredPrompt) return; c.innerHTML='<button class="btn pri" style="margin-top:10px">Instalar ahora</button>'; c.firstChild.onclick=function(){ deferredPrompt.prompt(); deferredPrompt=null; c.innerHTML=''; }; }
+
+/* ---------- fechas ---------- */
+var MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function pd(s){var p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function fmt(s){if(!s)return '';var d=pd(s);return d.getDate()+' '+MES[d.getMonth()]}
+function fmtL(s){var d=pd(s);return DIAS[d.getDay()]+' '+d.getDate()+' '+MES[d.getMonth()]}
+function todayISO(){ return ls('jpsim')||iso(new Date()); }
+function dd(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+
+/* ---------- datos ---------- */
+var ZL={tokyo:'🗼 Tokyo',nikko:'⛩️ Nikko',kamakura:'🏝️ Kamakura',fuji:'🗻 Fuji + Hakone',hakone:'♨️ Hakone',nagoya:'🏯 Nagoya',kyoto:'🍵 Kyoto',osaka:'🎡 Osaka',kagoshima:'🌋 Kagoshima',yakushima:'🌿 Yakushima',kinosaki:'♨️ Kinosaki',singapur:'🇸🇬 Singapur',vuelo:'✈️ Vuelos',transp:'🚗 Transporte'};
+function hotels(){ return D.db.res.filter(function(r){return r.kind==='hotel'}).sort(function(a,b){return (a.xin||'').localeCompare(b.xin||'')}); }
+function hotelFor(day){ return hotels().filter(function(h){ var a=h.in||h.xin, b=h.out||h.xout; return a&&b&&a<=day&&day<b; })[0]; }
+function resOn(day){ return D.db.res.filter(function(r){ return r.kind!=='hotel' && ((r.in||r.xin)===day); }); }
+function dayN(day){ return D.itin.days.filter(function(d){return d.date===day})[0]; }
+
+/* ---------- UI base ---------- */
+var TABS=[['hoy','🏠','Hoy'],['dias','📅','Días'],['hoteles','🚕','Hoteles'],['reservas','🎫','Reservas'],['mas','☰','Más']];
+function shell(){
+  if(!$('#top')){ var t=document.createElement('div'); t.id='top'; t.innerHTML='<button id="back" aria-label="Atrás">‹</button><h1 id="ttl"></h1>'; document.body.insertBefore(t,$('#app')); $('#back').onclick=function(){ history.length>1?history.back():(location.hash='#/hoy'); }; }
+  if(!$('#tabs')){ var n=document.createElement('nav'); n.id='tabs'; n.innerHTML=TABS.map(function(t){return '<a href="#/'+t[0]+'" data-t="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</a>'}).join(''); document.body.appendChild(n); }
+}
+function page(title,html,tab,back){ $('#ttl').textContent=title; $('#back').style.display=back?'block':'none'; $('#app').innerHTML='<main>'+html+'</main>';
+  [].forEach.call(document.querySelectorAll('#tabs a'),function(a){a.classList.toggle('on',a.dataset.t===tab)}); window.scrollTo(0,0); }
+
+function resStatus(r){
+  if(r.pending) return '<span class="pill warn">⏳ Pendiente</span>';
+  var s='<span class="pill ok">✅ Reservado</span>';
+  if(r.nocancel) s+='<span class="pill">No reembolsable</span>';
+  else if(r.cancel){ var left=dd(todayISO(),r.cancel); s+='<span class="pill '+(left<0?'':'ok')+'">'+(left<0?'Cancelación gratis terminó':'Cancelación gratis hasta '+fmt(r.cancel))+'</span>'; }
+  return s;
+}
+function copyBtn(v,lab){ return '<button class="btn" data-copy="'+esc(v)+'">📋 '+esc(lab||'Copiar')+'</button>'; }
+function mapUrl(q){ return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q); }
+
+/* ---------- vistas ---------- */
+function dayCard(d,full){
+  var h='';
+  d.parts.forEach(function(p,i){
+    h+='<div class="card"><div class="mut xs">'+esc(p.icon+' '+p.place)+'</div><h2>'+esc(p.title)+'</h2>';
+    p.blocks.forEach(function(b){ h+='<div class="blk '+esc(b.label)+'"><div class="lab">'+esc(b.label)+'</div><div>'+b.html+'</div></div>'; });
+    if(p.transport.length) h+='<div class="blk"><div class="lab">🚆 Transporte</div>'+p.transport.map(function(t){return '<div>'+t+'</div>'}).join('')+'</div>';
+    if(p.chips.length) h+='<div class="chips">'+p.chips.map(function(c){return '<span class="pill">'+esc(c)+'</span>'}).join('')+'</div>';
+    h+='</div>';
+  });
+  return h;
+}
+function hotelMini(h,label){
+  if(!h) return '';
+  return '<a class="card" style="display:block;text-decoration:none;color:inherit" href="#/taxi/'+h.id+'"><div class="mut xs">'+esc(label)+'</div><div class="row"><div class="ico">🏨</div><div class="grow"><b>'+esc(h.name)+'</b><div class="sm mut">'+esc(h.addr||'')+'</div></div><span class="chev">🚕 ›</span></div></a>';
+}
+function resMini(r){
+  var ic=r.kind==='vuelo'?'✈️':'🚗';
+  var t=''; if(r.dep){ var m=r.dep.match(/T(\d\d:\d\d)/); if(m) t=m[1]; }
+  return '<div class="item"><div class="ico">'+ic+'</div><div class="grow"><b>'+esc(r.name)+'</b><div class="sm mut">'+(t?'Sale '+t+' · ':'')+esc(r.conf||'')+'</div><div>'+resStatus(r)+'</div></div></div>';
+}
+function vHoy(){
+  var t=todayISO(), first='2027-07-02', last='2027-08-18', h='';
+  if(t<first){
+    var n=dd(t,first);
+    h+='<div class="hero"><div class="mut sm">Faltan</div><div class="big">'+n+' días</div><div class="mut">para salir de Madrid · '+fmtL(first)+' 12:25</div></div>';
+    var pend=D.db.tasks.filter(function(x){return !x.done}).sort(function(a,b){return (a.due||'9999').localeCompare(b.due||'9999')});
+    h+='<div class="card"><h2>📌 Lo próximo</h2><div class="list">'+pend.slice(0,5).map(function(x){return '<div class="item"><div class="grow"><b>'+esc(x.title)+'</b>'+(x.due?'<div class="xs mut">'+fmtL(x.due)+'</div>':'')+'</div></div>'}).join('')+'</div><div class="btns"><a class="btn" href="#/pendientes">Ver todos</a></div></div>';
+    h+='<div class="card"><h2>📅 Día 1 · '+fmtL(D.itin.days[0].date)+'</h2><div class="sm">'+esc(D.itin.days[0].parts[0].title)+'</div><div class="btns"><a class="btn" href="#/dia/1">Ver el plan</a></div></div>';
+  } else if(t>last){
+    h+='<div class="hero"><div class="big">🏁</div><div>¡Viaje terminado! 47 días, 3 países.</div></div>';
+  } else {
+    var d=dayN(t);
+    h+='<div class="hero"><div class="mut sm">'+fmtL(t)+'</div><div class="big">'+(d?'Día '+d.n:'¡Hoy volamos!')+'</div>'+(d?'<div>'+esc(d.parts[0].icon+' '+d.parts[0].place)+'</div>':'')+'</div>';
+    var rs=resOn(t); if(rs.length) h+='<div class="card"><h2>🎫 Hoy</h2><div class="list">'+rs.map(resMini).join('')+'</div></div>';
+    h+=hotelMini(hotelFor(t),'Esta noche dormís en');
+    if(d) h+=dayCard(d);
+    var tm=iso(new Date(pd(t).getTime()+864e5)); var dn=dayN(tm);
+    if(dn) h+='<a class="card" style="display:block;text-decoration:none;color:inherit" href="#/dia/'+dn.n+'"><div class="mut xs">Mañana · Día '+dn.n+'</div><b>'+esc(dn.parts[0].title)+'</b></a>';
+  }
+  h+='<details class="card sm"><summary>🧪 Ver la app como si fuera otro día</summary><div class="row" style="margin-top:8px"><input type="date" id="sim" value="'+esc(ls('jpsim')||'')+'" min="2027-07-01" max="2027-08-19"><button class="btn" id="simx">Hoy real</button></div></details>';
+  page('Hoy',h,'hoy');
+  $('#sim').onchange=function(){ ls('jpsim',this.value||null); route(); };
+  $('#simx').onclick=function(){ ls('jpsim',null); route(); };
+}
+function vDias(){
+  var t=todayISO(), h='<div class="daylist">', cur='';
+  h='<div class="card" style="padding:4px 12px"><div class="daylist">';
+  D.itin.days.forEach(function(d){
+    var z=d.parts[0].zone; if(z!==cur){ cur=z; h+='<div class="zone-h">'+esc(ZL[z]||d.parts[0].place)+'</div>'; }
+    var dt=pd(d.date);
+    h+='<a class="d'+(d.date===t?' today':'')+'" href="#/dia/'+d.n+'"><div class="num">'+DIAS[dt.getDay()].slice(0,3)+'<b>'+dt.getDate()+'</b>'+MES[dt.getMonth()]+'</div><div class="grow"><div class="xs mut">Día '+d.n+'</div><div class="sm">'+esc(d.parts.map(function(p){return p.title}).join(' · '))+'</div></div><span class="chev">›</span></a>';
+  });
+  h+='</div></div>';
+  h+='<div class="card"><h2>💡 Consejos por zona</h2><div class="list">'+D.itin.zones.filter(function(z){return z.tips&&z.tips.length}).map(function(z){return '<a class="item" href="#/zona/'+z.id+'"><div class="ico">'+esc(z.icon)+'</div><div class="grow">'+esc(z.name)+'</div><span class="chev">›</span></a>'}).join('')+'</div></div>';
+  page('Días',h,'dias');
+  var el=document.querySelector('.d.today'); if(el) el.scrollIntoView({block:'center'});
+}
+function vDia(n){
+  n=+n; var d=D.itin.days[n-1]; if(!d) return vDias();
+  var h='<div class="hero"><div class="mut sm">'+fmtL(d.date)+'</div><div class="big">Día '+d.n+'</div><div>'+esc(d.parts[0].icon+' '+d.parts[0].place)+'</div></div>';
+  var rs=resOn(d.date); if(rs.length) h+='<div class="card"><h2>🎫 Este día</h2><div class="list">'+rs.map(resMini).join('')+'</div></div>';
+  h+=dayCard(d);
+  h+=hotelMini(hotelFor(d.date),'Esa noche dormís en');
+  var z=D.itin.zones.filter(function(z){return z.id===d.parts[0].phase})[0];
+  if(z&&z.tips.length) h+='<div class="btns" style="margin-bottom:12px"><a class="btn" href="#/zona/'+z.id+'">💡 Consejos de '+esc(z.name)+'</a></div>';
+  h+='<div class="btns">'+(n>1?'<a class="btn" href="#/dia/'+(n-1)+'">‹ Día '+(n-1)+'</a>':'')+(n<D.itin.days.length?'<a class="btn" href="#/dia/'+(n+1)+'">Día '+(n+1)+' ›</a>':'')+'</div>';
+  page('Día '+n+' · '+fmt(d.date),h,'dias',true);
+}
+function vZona(id){
+  var z=D.itin.zones.filter(function(z){return z.id===id})[0]; if(!z) return vDias();
+  var h='<div class="card"><h2>'+esc(z.icon+' '+z.name)+'</h2><div class="sm mut">'+esc(z.meta)+'</div></div>';
+  z.tips.forEach(function(t){ h+='<div class="card"><h2>'+esc(t.title)+'</h2><ul style="margin:0;padding-left:18px">'+t.items.map(function(i){return '<li style="margin:4px 0">'+i+'</li>'}).join('')+'</ul></div>'; });
+  page(z.name,h,'dias',true);
+}
+function vHoteles(){
+  var t=todayISO(), h='<p class="sm mut" style="margin:0 0 10px">Toca un hotel para enseñarle la dirección en japonés al taxista.</p><div class="card" style="padding:4px 12px"><div class="list">';
+  hotels().forEach(function(r){ var a=r.in||r.xin, b=r.out||r.xout, now=a&&a<=t&&t<b;
+    h+='<a class="item" href="#/taxi/'+r.id+'"><div class="ico">'+(r.pending?'⏳':'🏨')+'</div><div class="grow"><b>'+esc(r.name)+'</b>'+(now?' <span class="pill ok">Ahora</span>':'')+'<div class="xs mut">'+(a?fmt(a)+' → '+fmt(b):'Fechas por confirmar')+' · '+esc(ZL[r.zone]||'')+'</div></div><span class="chev">🚕 ›</span></a>'; });
+  h+='</div></div>';
+  page('Hoteles',h,'hoteles');
+}
+var TAXI_REQ='この住所までお願いします';
+function vTaxi(id){
+  var r=D.db.res.filter(function(x){return x.id===id})[0]; if(!r) return vHoteles();
+  var a=r.in||r.xin, b=r.out||r.xout, sg=r.zone==='singapur';
+  var h='';
+  if(r.pending){ h+='<div class="card"><h2>'+esc(r.name)+'</h2><div>'+resStatus(r)+'</div><p class="sm">'+esc(r.note||'')+'</p></div>'; page('Hotel',h,'hoteles',true); return; }
+  h+='<div class="taxi"><div class="nm jp">'+esc(r.jp||r.name)+'</div>'+(r.jp&&r.jp!==r.name?'<div style="color:#666;font-size:14px">'+esc(r.name)+'</div>':'')+
+     '<div class="ad jp">'+esc(sg?(r.addr||''):(r.addrjp||r.addr||''))+'</div>'+
+     (sg?'<div class="req">Please take us to this address.</div>':'<div class="req jp">'+TAXI_REQ+'<div style="font-size:12px;color:#888">(A esta dirección, por favor)</div></div>')+
+     (r.tel?'<div class="ph">☎ '+esc(r.tel)+'</div>':'')+'</div>';
+  h+='<div class="btns">'+(r.tel?'<a class="btn" href="tel:'+esc(r.tel.replace(/\s/g,''))+'">📞 Llamar</a>':'')+'<a class="btn" target="_blank" rel="noopener" href="'+mapUrl(r.addrjp||r.addr)+'">🗺️ Mapa</a>'+copyBtn(r.addrjp||r.addr,'Copiar dirección')+(sg?'':'<button class="btn" data-say="'+esc(TAXI_REQ)+'">🔊 Pedirlo en voz alta</button>')+'</div>';
+  h+='<div class="card" style="margin-top:14px"><h2>📋 Reserva</h2><div>'+resStatus(r)+'</div><div class="sm" style="margin-top:6px">'+(a?'<b>Entrada:</b> '+fmtL(a)+'<br><b>Salida:</b> '+fmtL(b)+'<br>':'')+(r.conf?'<b>Confirmación:</b> '+esc(r.conf)+'<br>':'')+(r.precio?'<b>Precio:</b> '+esc(r.precio)+'<br>':'')+(r.addr?'<b>Dirección:</b> '+esc(r.addr)+'<br>':'')+'</div>'+(r.note?'<p class="sm mut">'+esc(r.note)+'</p>':'')+
+     '<div class="btns">'+(r.conf?copyBtn(r.conf,'Copiar nº'):'')+docBtnsFor(r)+'</div></div>';
+  page(r.name,h,'hoteles',true);
+}
+function vReservas(){
+  var list=D.db.res.slice().sort(function(a,b){return (a.xin||a.in||'').localeCompare(b.xin||b.in||'')||(a.order-b.order)});
+  var n={ok:0,p:0}; list.forEach(function(r){r.pending?n.p++:n.ok++});
+  var h='<div class="row" style="margin-bottom:10px"><span class="pill ok">✅ '+n.ok+' reservadas</span><span class="pill warn">⏳ '+n.p+' pendientes</span></div><div class="card" style="padding:4px 12px"><div class="list">';
+  list.forEach(function(r){ var a=r.in||r.xin, b=r.out||r.xout, ic=r.kind==='vuelo'?'✈️':r.kind==='hotel'?'🏨':'🚗';
+    var href=r.kind==='hotel'?'#/taxi/'+r.id:'#/res/'+r.id;
+    h+='<a class="item" href="'+href+'"><div class="ico">'+ic+'</div><div class="grow"><b>'+esc(r.name)+'</b><div class="xs mut">'+(a?fmt(a)+(b&&b!==a?' → '+fmt(b):''):'')+(r.conf?' · '+esc(r.conf):'')+'</div><div>'+resStatus(r)+'</div></div><span class="chev">›</span></a>'; });
+  h+='</div></div>';
+  page('Reservas',h,'reservas');
+}
+function vRes(id){
+  var r=D.db.res.filter(function(x){return x.id===id})[0]; if(!r) return vReservas();
+  var a=r.in||r.xin, b=r.out||r.xout;
+  var h='<div class="card"><h2>'+esc(r.name)+'</h2><div>'+resStatus(r)+'</div><div class="sm" style="margin-top:8px">'+(a?'<b>Fecha:</b> '+fmtL(a)+(b&&b!==a?' → '+fmtL(b):'')+'<br>':'')+
+    (r.dep?'<b>Salida:</b> '+esc(r.dep.replace('T',' ').slice(0,16))+' (hora local)<br>':'')+(r.arr?'<b>Llegada:</b> '+esc(r.arr.replace('T',' ').slice(0,16))+' (hora local)<br>':'')+
+    (r.conf?'<b>Referencia:</b> '+esc(r.conf)+'<br>':'')+(r.precio?'<b>Precio:</b> '+esc(r.precio)+'<br>':'')+'</div>'+(r.note?'<p class="sm mut">'+esc(r.note)+'</p>':'')+
+    '<div class="btns">'+(r.conf?copyBtn(r.conf.replace(/^(PNR|Ref\.)\s*/,''),'Copiar referencia'):'')+docBtnsFor(r)+'</div></div>';
+  page('Reserva',h,'reservas',true);
+}
+var RES_DOC={r01:['vuelo-ida'],r21:['vuelo-osg'],r23:['vuelo-sgmad'],r02:['h-tokyo'],r03:['h-nikko'],r04:['h-kamakura'],r06:['h-fuji'],r07:['h-hakone'],r08:['h-nagoya'],r09:['h-kyoto'],r10:['h-osaka'],r12:['h-kagoshima-ida'],r14:['h-yakushima'],r17:['h-kagoshima-vta'],r20:['h-osaka-transito'],r22:['h-singapur']};
+function docBtnsFor(r){ var cats=RES_DOC[r.id]||[]; return D.docs.filter(function(x){return cats.indexOf(x.cat)>=0}).map(function(x){return '<button class="btn" data-doc="'+x.id+'">📄 '+esc(x.short||'Documento')+'</button>'}).join(''); }
+function vMas(){
+  var it=[['frases','🗣️','Frases en japonés','Toca una y el móvil la dice en voz alta'],['traducir','🌐','Traductor','Escribe y enséñalo en grande'],['docs','📄','Documentos','Billetes y reservas en PDF, sin conexión'],['pendientes','📌','Pendientes','Lo que queda por reservar'],['maleta','🧳','Maleta','Checklist en este móvil'],['conversor','💱','Conversor','€ ↔ ¥ ↔ S$'],['urgencias','🆘','Urgencias','Teléfonos, embajadas y seguro'],['calor','☀️','Anti-calor','Horarios y trucos para julio']];
+  var h='<div class="card" style="padding:4px 12px"><div class="list">'+it.map(function(i){return '<a class="item" href="#/'+i[0]+'"><div class="ico">'+i[1]+'</div><div class="grow"><b>'+i[2]+'</b><div class="xs mut">'+i[3]+'</div></div><span class="chev">›</span></a>'}).join('')+'</div></div>';
+  h+='<div class="card sm"><div id="offst" class="mut">Comprobando si está lista sin internet…</div><div class="xs mut" style="margin-top:6px">Datos del '+esc(D.gen)+' · versión '+esc(BUILD)+'</div><div class="btns"><button class="btn" id="upd">🔄 Buscar actualización</button><button class="btn" id="logout">🔒 Olvidar contraseña</button></div></div>';
+  page('Más',h,'mas');
+  offlineStatus();
+  $('#upd').onclick=async function(){ toast('Buscando…'); try{ var reg=await navigator.serviceWorker.getRegistration(); if(reg) await reg.update(); ENC=null; var e=await loadEnc(); D=await decJSON(KEY,e); toast('Actualizado'); route(); }catch(err){ toast('Sin conexión'); } };
+  $('#logout').onclick=function(){ if(confirm('¿Borrar la contraseña guardada en este móvil?')){ ls('jpk',null); D=null; KEY=null; lockScreen(); } };
+}
+async function offlineStatus(){
+  var el=$('#offst'); if(!el) return;
+  if(!('caches' in window)||!navigator.serviceWorker){ el.textContent='⚠️ Este navegador no permite el modo sin internet.'; return; }
+  try{ var m=await (await fetch('files.json')).json().catch(function(){return null}); if(!m){ var r=await caches.match('files.json'); m=r?await r.json():null; }
+    var keys=await caches.keys(), have=0; for(var i=0;i<m.files.length;i++){ if(await caches.match(m.files[i])) have++; }
+    el.innerHTML=have===m.files.length?'✅ <b>Lista para usar sin internet</b> (todo guardado en el móvil).':'⏳ Guardando para usar sin internet: '+have+'/'+m.files.length+' archivos. Déjala abierta un momento con conexión.';
+    if(have<m.files.length) setTimeout(offlineStatus,2500);
+  }catch(err){ el.textContent='⏳ Abre la app con internet una vez para guardarla.'; }
+}
+function vFrases(){
+  var q=(ls('jpq')||'').toLowerCase();
+  var h='<input id="q" placeholder="Buscar frase…" value="'+esc(q)+'" style="margin-bottom:12px">';
+  D.phrases.forEach(function(c,ci){
+    var items=c.items.map(function(p,pi){return [p,ci,pi]}).filter(function(x){ var p=x[0]; return !q||(p[0]+' '+p[2]).toLowerCase().indexOf(q)>=0; });
+    if(!items.length) return;
+    h+='<div class="card"><h2>'+esc(c.cat)+'</h2>'+items.map(function(x){var p=x[0];return '<div class="ph-item" data-ph="'+x[1]+'.'+x[2]+'"><div class="sm">'+esc(p[0])+'</div><div class="j jp">'+esc(p[1])+'</div><div class="xs mut">'+esc(p[2])+'</div></div>'}).join('')+'</div>';
+  });
+  h+='<p class="xs mut">La voz usa la del propio móvil. Si no suena en japonés, instala la voz japonesa en los ajustes del teléfono (Accesibilidad / Texto a voz).</p>';
+  page('Frases',h,'mas',true);
+  var qi=$('#q'); qi.oninput=function(){ ls('jpq',qi.value); var p=qi.selectionStart; vFrases(); var n=$('#q'); n.focus(); n.setSelectionRange(p,p); };
+}
+function showBig(j,r,e){
+  var o=$('#ov'); o.innerHTML='<div class="box"><div class="j jp">'+esc(j)+'</div>'+(r?'<div class="r">'+esc(r)+'</div>':'')+(e?'<div class="e">'+esc(e)+'</div>':'')+'<div class="btns" style="justify-content:center"><button class="btn" data-say="'+esc(j)+'">🔊 Escuchar</button><button class="btn" id="ovx">Cerrar</button></div></div>';
+  o.style.display='flex'; $('#ovx').onclick=function(){o.style.display='none'}; o.onclick=function(ev){ if(ev.target===o) o.style.display='none'; };
+}
+function say(t){ if(!('speechSynthesis' in window)){ toast('Este móvil no tiene voz'); return; } speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='ja-JP'; u.rate=.9;
+  var v=speechSynthesis.getVoices().filter(function(v){return /^ja/i.test(v.lang)})[0]; if(v) u.voice=v; else toast('No hay voz japonesa instalada'); speechSynthesis.speak(u); }
+function vTraducir(){
+  var txt=ls('jptx')||'';
+  var h='<div class="card"><textarea id="tx" placeholder="Escribe en español (o pega texto en japonés)…">'+esc(txt)+'</textarea>'+
+    '<div class="btns"><a class="btn pri" id="es2ja" target="_blank" rel="noopener">Español → 日本語</a><a class="btn" id="ja2es" target="_blank" rel="noopener">日本語 → Español</a></div>'+
+    '<div class="btns"><button class="btn" id="big">🔍 Mostrar en grande</button><button class="btn" id="spk">🔊 Leer en japonés</button></div></div>'+
+    '<div class="card sm"><h2>📶 Sin internet</h2>Los botones de traducir abren Google Traductor. Para que funcione sin conexión, instalad la app <b>Google Traductor</b> y descargad el idioma <b>japonés</b> (en la app: Ajustes → Idiomas sin conexión). Su <b>cámara</b> traduce carteles y cartas de restaurante al momento.<br><br>Sin internet, también podéis usar las <a href="#/frases">frases ya traducidas</a>.</div>';
+  page('Traductor',h,'mas',true);
+  var tx=$('#tx');
+  function upd(){ ls('jptx',tx.value); var t=encodeURIComponent(tx.value); $('#es2ja').href='https://translate.google.com/?sl=es&tl=ja&op=translate&text='+t; $('#ja2es').href='https://translate.google.com/?sl=ja&tl=es&op=translate&text='+t; }
+  tx.oninput=upd; upd();
+  $('#big').onclick=function(){ if(tx.value.trim()) showBig(tx.value.trim()); };
+  $('#spk').onclick=function(){ if(tx.value.trim()) say(tx.value.trim()); };
+}
+var DCAT=[['vuelo','✈️ Vuelos'],['h-','🏨 Hoteles'],['o-','🛡️ Seguro'],['e-','🗻 Fuji'],['t-','⛴️ Transporte']];
+function vDocs(){
+  var h='';
+  DCAT.forEach(function(c){ var l=D.docs.filter(function(d){return d.cat.indexOf(c[0])===0}); if(!l.length) return;
+    h+='<div class="card" style="padding:10px 12px"><h2>'+c[1]+'</h2><div class="list">'+l.map(function(d){return '<a class="item" data-doc="'+d.id+'" href="javascript:void 0"><div class="ico">'+(d.type.indexOf('pdf')>=0?'📄':'🖼️')+'</div><div class="grow sm">'+esc(d.name)+'</div><span class="chev">›</span></a>'}).join('')+'</div></div>'; });
+  h+='<p class="xs mut">Están guardados cifrados en el móvil y se abren sin internet. Solo están las versiones vigentes.</p>';
+  page('Documentos',h,'mas',true);
+}
+var CATS={docs:'📄 Documentos y dinero',elec:'🔌 Electrónica',ropa:'👕 Ropa',fuji:'🗻 Para subir al Fuji',salud:'💊 Salud e higiene',varios:'🎒 Varios'};
+function vMaleta(){
+  var st={}; try{st=JSON.parse(ls('jpmal')||'{}')}catch(e){}
+  var tot=D.db.maleta.length, done=D.db.maleta.filter(function(m){return st[m.id]}).length;
+  var h='<div class="card"><div class="row"><div class="grow"><b>'+done+' / '+tot+'</b> <span class="mut sm">en la maleta</span></div><button class="btn" id="mreset">Vaciar</button></div><div style="height:6px;background:var(--card2);border-radius:9px;margin-top:8px;overflow:hidden"><div style="height:100%;width:'+(tot?done*100/tot:0)+'%;background:var(--ok)"></div></div></div>';
+  Object.keys(CATS).forEach(function(c){ var l=D.db.maleta.filter(function(m){return m.cat===c}); if(!l.length) return;
+    h+='<div class="card"><h2>'+CATS[c]+'</h2>'+l.map(function(m){return '<label class="chk'+(st[m.id]?' done':'')+'"><input type="checkbox" data-m="'+m.id+'"'+(st[m.id]?' checked':'')+'><div><div class="t">'+esc(m.text)+(m.kind==='grupal'?' <span class="pill">Grupo</span>':'')+(m.optional?' <span class="pill">Opcional</span>':'')+'</div>'+(m.note?'<div class="xs mut">'+esc(m.note)+'</div>':'')+'</div></label>'}).join('')+'</div>'; });
+  h+='<p class="xs mut">Las marcas se guardan solo en este móvil.</p>';
+  page('Maleta',h,'mas',true);
+  [].forEach.call(document.querySelectorAll('[data-m]'),function(i){ i.onchange=function(){ st[i.dataset.m]=i.checked; ls('jpmal',JSON.stringify(st)); var y=window.scrollY; vMaleta(); window.scrollTo(0,y); }; });
+  $('#mreset').onclick=function(){ if(confirm('¿Desmarcar todo?')){ ls('jpmal',null); vMaleta(); } };
+}
+function vPend(){
+  var l=D.db.tasks.slice().sort(function(a,b){return (a.done-b.done)||(a.due||'9999').localeCompare(b.due||'9999')});
+  var h='<p class="xs mut" style="margin:0 0 10px">Copia del '+esc(D.gen)+'. La lista viva, donde se marcan, está en la página compartida del grupo.</p><div class="card" style="padding:4px 12px">';
+  l.forEach(function(x){ h+='<div class="chk'+(x.done?' done':'')+'"><div style="font-size:18px">'+(x.done?'✅':'⬜')+'</div><div><div class="t"><b>'+esc(x.title)+'</b></div>'+(x.due?'<div class="xs" style="color:var(--gold)">'+fmtL(x.due)+'</div>':'')+(x.note?'<div class="xs mut">'+esc(x.note)+'</div>':'')+(x.url?'<a class="xs" target="_blank" rel="noopener" href="'+esc(x.url)+'">Abrir web</a>':'')+'</div></div>'; });
+  h+='</div><div class="btns"><a class="btn" target="_blank" rel="noopener" href="'+esc(D.page)+'">Abrir la página del grupo</a></div>';
+  page('Pendientes',h,'mas',true);
+}
+function vConv(){
+  var rj=parseFloat(ls('jprj'))||179, rs=parseFloat(ls('jprs'))||1.475;
+  var h='<div class="card conv"><label>Euros (€)</label><input id="ce" inputmode="decimal" placeholder="0"><label>Yenes (¥)</label><input id="cj" inputmode="decimal" placeholder="0"><label>Dólares de Singapur (S$)</label><input id="cs" inputmode="decimal" placeholder="0"></div>'+
+    '<details class="card sm"><summary>Tipo de cambio</summary><label class="xs mut">¥ por 1 €</label><input id="rj" inputmode="decimal" value="'+rj+'"><label class="xs mut">S$ por 1 €</label><input id="rs" inputmode="decimal" value="'+rs+'"><p class="xs mut">Orientativo (septiembre 2026). Tu banco aplicará el suyo.</p></details>'+
+    '<div class="card sm"><b>Referencias rápidas</b><br>¥1.000 ≈ '+(1000/rj).toFixed(2).replace('.',',')+' € · ¥10.000 ≈ '+(10000/rj).toFixed(0)+' €</div>';
+  page('Conversor',h,'mas',true);
+  function n(v){ return parseFloat(String(v).replace(/\./g,'').replace(',','.'))||0; }
+  function f(v,d){ return v?v.toLocaleString('es-ES',{maximumFractionDigits:d}):''; }
+  $('#ce').oninput=function(){ var e=n(this.value); $('#cj').value=f(e*rj,0); $('#cs').value=f(e*rs,2); };
+  $('#cj').oninput=function(){ var e=n(this.value)/rj; $('#ce').value=f(e,2); $('#cs').value=f(e*rs,2); };
+  $('#cs').oninput=function(){ var e=n(this.value)/rs; $('#ce').value=f(e,2); $('#cj').value=f(e*rj,0); };
+  $('#rj').onchange=function(){ ls('jprj',this.value.replace(',','.')); vConv(); };
+  $('#rs').onchange=function(){ ls('jprs',this.value.replace(',','.')); vConv(); };
+}
+function vUrg(){
+  var h='<div class="card" style="padding:4px 12px"><div class="list">'+D.emerg.map(function(e){return '<a class="item" href="tel:'+esc(e[1].split('/')[0].replace(/\s/g,''))+'"><div class="ico">📞</div><div class="grow"><b>'+esc(e[0])+'</b><div class="sm mut">'+esc(e[1])+'</div></div></a>'}).join('')+'</div></div>';
+  var s=D.db.cfg.seguro; if(s) h+='<div class="card sm"><h2>🛡️ Seguro</h2><b>'+esc(s.nombre)+'</b><br>Póliza: '+esc(s.poliza)+'<br><span style="color:var(--warn)">'+esc(s.cubre)+'</span><br>Reclamaciones: '+esc(s.reclamos)+'</div>';
+  h+='<div class="card sm"><h2>🗣️ Frases de urgencia</h2><a href="#/frases">Ver frases para pedir ayuda en japonés</a></div>';
+  page('Urgencias',h,'mas',true);
+}
+function vCalor(){
+  var h=D.anticalor.map(function(b){return '<div class="card"><h2>'+esc(b[0])+'</h2><div class="sm">'+esc(b[1])+'</div></div>'}).join('');
+  page('Anti-calor',h,'mas',true);
+}
+
+/* ---------- visor de documentos ---------- */
+var pdfjs=null, curBlob=null, curName='';
+async function openDoc(id){
+  var d=D.docs.filter(function(x){return x.id===id})[0]; if(!d) return;
+  var v=$('#pdfv'), pg=$('#pdfPages'); $('#pdfTitle').textContent=d.name; pg.innerHTML='<p style="text-align:center;color:#aaa">Abriendo…</p>'; v.style.display='flex';
+  try{
+    var r=await fetch('d/'+d.file); var buf=await decBytes(await r.arrayBuffer());
+    curBlob=new Blob([buf],{type:d.type}); curName=d.name;
+    if(d.type.indexOf('pdf')<0){ pg.innerHTML=''; var img=new Image(); img.src=URL.createObjectURL(curBlob); pg.appendChild(img); return; }
+    if(!pdfjs){ pdfjs=await import('./pdfjs/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc='./pdfjs/pdf.worker.min.mjs'; }
+    var doc=await pdfjs.getDocument({data:new Uint8Array(buf),cMapUrl:'./pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'./pdfjs/standard_fonts/'}).promise;
+    pg.innerHTML='';
+    var w=Math.min(pg.clientWidth||window.innerWidth,900), dpr=Math.min(window.devicePixelRatio||1,2.5);
+    for(var i=1;i<=doc.numPages;i++){ var p=await doc.getPage(i); var vp0=p.getViewport({scale:1}); var sc=w/vp0.width; var vp=p.getViewport({scale:sc*dpr});
+      var c=document.createElement('canvas'); c.width=vp.width; c.height=vp.height; c.style.width=(vp.width/dpr)+'px'; pg.appendChild(c);
+      await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise; }
+  }catch(err){ pg.innerHTML='<p style="text-align:center;color:#f99;padding:20px">No se ha podido abrir. '+esc(err.message||'')+'</p>'; }
+}
+$('#pdfClose').onclick=function(){ $('#pdfv').style.display='none'; $('#pdfPages').innerHTML=''; };
+$('#pdfShare').onclick=async function(){ if(!curBlob) return; var f=new File([curBlob],curName,{type:curBlob.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f],title:curName}); }catch(e){} }
+  else { var a=document.createElement('a'); a.href=URL.createObjectURL(curBlob); a.download=curName; document.body.appendChild(a); a.click(); a.remove(); } };
+
+/* ---------- eventos globales ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-copy],[data-say],[data-doc],[data-ph]'); if(!t) return;
+  if(t.dataset.copy!=null){ e.preventDefault(); (navigator.clipboard?navigator.clipboard.writeText(t.dataset.copy):Promise.reject()).then(function(){toast('Copiado')},function(){ prompt('Copia esto:',t.dataset.copy); }); }
+  else if(t.dataset.say!=null){ e.preventDefault(); say(t.dataset.say); }
+  else if(t.dataset.doc){ e.preventDefault(); openDoc(t.dataset.doc); }
+  else if(t.dataset.ph){ var p=t.dataset.ph.split('.'), x=D.phrases[+p[0]].items[+p[1]]; showBig(x[1],x[2],x[0]); }
+});
+
+/* ---------- router ---------- */
+function route(){
+  if(!D) return;
+  var h=(location.hash||'#/hoy').slice(2).split('/');
+  $('#ov').style.display='none';
+  var R={hoy:vHoy,dias:vDias,dia:vDia,zona:vZona,hoteles:vHoteles,taxi:vTaxi,reservas:vReservas,res:vRes,mas:vMas,frases:vFrases,traducir:vTraducir,docs:vDocs,maleta:vMaleta,pendientes:vPend,conversor:vConv,urgencias:vUrg,calor:vCalor};
+  (R[h[0]]||vHoy)(decodeURIComponent(h[1]||''));
+}
+window.addEventListener('hashchange',route);
+function start(){ shell(); route(); }
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+(async function(){ if(await tryStored()) start(); else lockScreen(); })();
+</script>
+</body>
+</html>
